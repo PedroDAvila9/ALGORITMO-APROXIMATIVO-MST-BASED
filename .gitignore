@@ -1,0 +1,19 @@
+# Arquivos executáveis
+main
+tsp_aproximativo
+*.out
+*.exe
+
+# Resultados de execução
+resultados_*.txt
+
+# Arquivos de sistema
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Arquivos do IDE
+.vscode/
+.idea/
+*.iml

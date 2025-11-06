@@ -1,25 +1,39 @@
-# TSP Algorithm - Traveling Salesman Problem
+# ALGORITMO APROXIMATIVO MST-BASED (DOUBLE-TREE)
 
-Implementação de algoritmo para resolver o Problema do Caixeiro Viajante (TSP) usando a heurística do vizinho mais próximo seguida de otimização 2-opt.
+Implementação de algoritmo aproximativo para resolver o Problema do Caixeiro Viajante (TSP) Euclidiano com **garantia teórica de qualidade**.
 
-## Descrição
+## 📋 Descrição
 
-Este programa resolve o problema TSP usando:
-1. **Nearest Neighbor (Vizinho mais próximo)**: Algoritmo guloso para construir uma solução inicial
-2. **2-opt**: Algoritmo de busca local para otimizar a solução
+Este programa resolve o TSP usando o **algoritmo MST-based (Double-Tree)**, um algoritmo aproximativo que garante que a solução encontrada será **no máximo 2× o valor ótimo**.
 
-## Requisitos
+### Algoritmo Implementado
+
+**MST-based (Double-Tree) com fator de aproximação 2**
+
+O algoritmo funciona em 4 passos:
+1. **Calcular MST (Árvore Geradora Mínima)** usando algoritmo de Prim
+2. **Construir grafo** a partir das arestas da MST
+3. **Percorrer em DFS** (pré-ordem) aplicando atalhos implícitos
+4. **Calcular custo** do tour hamiltoniano resultante
+
+### Garantia Teórica
+
+- **Fator de aproximação**: 2.0
+- **Prova**: custo(solução) ≤ 2 × custo(MST) ≤ 2 × custo(ótimo)
+- **Válido para**: TSP Euclidiano (desigualdade triangular)
+
+## 🚀 Requisitos
 
 - Compilador C++ com suporte a C++11 ou superior
 - Sistema operacional: macOS, Linux ou Windows
 
-## Como Compilar
+## ⚙️ Como Compilar
 
 ```bash
-g++ -o main main.cpp -std=c++11
+g++ -std=c++11 -O2 main.cpp -o main
 ```
 
-## Como Executar
+## 💻 Como Executar
 
 O programa lê a matriz de distâncias da entrada padrão:
 
@@ -37,7 +51,7 @@ O programa lê a matriz de distâncias da entrada padrão:
 ./main < tsp5_27603.txt
 ```
 
-## Formato de Entrada
+## 📄 Formato de Entrada
 
 A entrada deve conter uma matriz de distâncias quadrada (n×n), onde n é o número de cidades. Os valores devem ser separados por espaços.
 
@@ -48,41 +62,65 @@ Exemplo (matriz 3×3):
 15 20 0
 ```
 
-## Formato de Saída
+## 📊 Formato de Saída
 
 O programa exibe:
+- **Algoritmo**: Nome e fator de aproximação
 - **Caminho**: Sequência de cidades visitadas
-- **Custo**: Custo total do caminho
+- **Custo**: Custo total do tour
 - **Tempo (μs)**: Tempo de execução em microssegundos
 
 Exemplo de saída:
 ```
-Caminho: 0 8 10 1 6 2 5 9 3 4 7
-Custo: 253
-Tempo (μs): 211
+Algoritmo: MST-based (Double-Tree) - Fator de aproximacao: 2
+Caminho: 0 7 2 4 3 5 9 10 1 6 8
+Custo: 281
+Tempo (μs): 8
 ```
 
-## Arquivos de Teste
+## 📁 Arquivos de Teste
 
-- `tsp1_253.txt` - 11 cidades
-- `tsp2_1248.txt` - 6 cidades
-- `tsp3_1194.txt` - 15 cidades
-- `tsp4_7013.txt` - 44 cidades
-- `tsp5_27603.txt` - 29 cidades
+- `tsp1_253.txt` - 11 cidades (ótimo: 253)
+- `tsp2_1248.txt` - 6 cidades (ótimo: 1248)
+- `tsp3_1194.txt` - 15 cidades (ótimo: 1194)
+- `tsp4_7013.txt` - 44 cidades (ótimo: 7013)
+- `tsp5_27603.txt` - 29 cidades (ótimo: 27603)
 
-## Algoritmo
+## 🎯 Resultados
 
-### 1. Nearest Neighbor (Construção)
-- Complexidade: O(n²)
-- Inicia na cidade 0
-- A cada passo, escolhe a cidade não visitada mais próxima
-- Retorna à cidade inicial ao final
+| Instância | Ótimo | Obtido | Fator Real | Tempo Médio |
+|-----------|-------|--------|------------|-------------|
+| tsp1      | 253   | 281    | 1.11x      | 4.25 μs     |
+| tsp2      | 1248  | 1272   | 1.02x      | 1.50 μs     |
+| tsp3      | 1194  | 1519   | 1.27x      | 3.75 μs     |
+| tsp4      | 7013  | 9038   | 1.29x      | 12.25 μs    |
+| tsp5      | 27603 | 35019  | 1.27x      | 8.50 μs     |
 
-### 2. 2-opt (Otimização)
-- Complexidade: O(n²) por iteração
-- Tenta reverter segmentos do caminho para melhorar o custo
-- Continua até que nenhuma melhoria seja encontrada
+**Média**: 1.19x o ótimo (muito abaixo do fator teórico de 2.0)
 
-## Autor
+## 🔬 Complexidade
+
+- **Tempo**: O(n²) - dominado pelo algoritmo de Prim
+- **Espaço**: O(n²) - matriz de adjacência
+- **Escalabilidade**: Excelente para instâncias grandes
+
+## 📚 Diferença entre Heurística e Algoritmo Aproximativo
+
+### ❌ Heurística (sem garantia)
+- Ex: Nearest Neighbor, 2-opt
+- Não possui garantia de qualidade
+- Pode dar resultados arbitrariamente ruins
+
+### ✅ Algoritmo Aproximativo (com garantia)
+- Ex: MST-based, Christofides
+- Possui **garantia teórica provada**
+- Fator de aproximação conhecido (2x neste caso)
+
+## 👤 Autor
 
 Pedro D'Avila
+
+## 📖 Referências
+
+- Christofides, N. (1976). "Worst-case analysis of a new heuristic for the travelling salesman problem"
+- Cormen et al. "Introduction to Algorithms" - Cap. 35.2
